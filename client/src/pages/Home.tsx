@@ -1,15 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { 
-  CalendarDays
-  , Check
-  , ChevronRight
-  , CircleHelp
-  , Clock3
-  , Pencil
-  , Plus
-  , Trash2
-  , X 
-} from "lucide-react";
+import { CalendarDays, Check, ChevronRight, CircleHelp, Clock3, Pencil, Plus, Trash2, X } from "lucide-react";
 
 type Court = { id: number; name: string };
 type Reservation = { id: number; courtId: number; date: string; startTime: string; endTime: string; customerName: string };
@@ -24,7 +14,7 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
   const response = await fetch(url, { credentials: "include", headers: { "Content-Type": "application/json" }, ...options });
   if (!response.ok) {
     const payload = await response.json().catch(() => ({}));
-    throw new Error(payload.error ?? "Não foi possível concluir a ação.");
+    throw new Error(payload.erro ?? payload.error ?? "Não foi possível concluir a ação.");
   }
   return response.status === 204 ? (undefined as T) : response.json();
 }
@@ -83,33 +73,15 @@ export default function Home() {
     try { await request("/api/courts", { method: "POST", body: JSON.stringify({ name: newCourt.trim() }) }); setNewCourt(""); await load(); setNotice({ kind: "ok", text: "Quadra adicionada." }); }
     catch (error) { setNotice({ kind: "error", text: error instanceof Error ? error.message : "Não foi possível adicionar a quadra." }); }
   };
-
   const deleteCourt = async (court: Court) => {
     if (!window.confirm(`Deseja excluir a ${court.name}?`)) return;
-
     try {
-      await request(`/api/courts/${court.id}`, {
-        method: "DELETE",
-      });
-
-      if (activeSelection?.courtId === court.id) {
-        closeForm();
-      }
-
+      await request(`/api/courts/${court.id}`, { method: "DELETE" });
+      if (activeSelection?.courtId === court.id) closeForm();
       await load();
-
-      setNotice({
-        kind: "ok",
-        text: `${court.name} excluída.`,
-      });
+      setNotice({ kind: "ok", text: `${court.name} excluída.` });
     } catch (error) {
-      setNotice({
-        kind: "error",
-        text:
-          error instanceof Error
-            ? error.message
-            : "Não foi possível excluir a quadra.",
-      });
+      setNotice({ kind: "error", text: error instanceof Error ? error.message : "Não foi possível excluir a quadra." });
     }
   };
 
@@ -117,7 +89,7 @@ export default function Home() {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand"><div className="brand-mark">Q</div><div><strong>Quadras Fácil</strong><span>RESERVAS SEM COMPLICAÇÃO</span></div></div>
-        
+        <div className="header-actions"><span className="security-pill">Acesso local</span><span className="user-chip">Sem login</span></div>
       </header>
 
       <main className="content-wrap">
@@ -133,55 +105,9 @@ export default function Home() {
 
         {activeSelection && <section className="reservation-panel"><div><p className="eyebrow">{editing ? "EDITAR RESERVA" : "NOVA RESERVA"}</p><h2>{editing ? "Ajuste os dados do agendamento" : "Segure este horário"}</h2><p className="panel-meta">{courts.find(court => court.id === activeSelection.courtId)?.name} · {activeSelection.startTime} — {String(Number(activeSelection.startTime.slice(0, 2)) + 1).padStart(2, "0")}:00 · {formatDate(date)}</p></div><div className="reservation-form"><label>Nome de quem vai jogar<input value={customerName} onChange={event => setCustomerName(event.target.value)} placeholder="Ex.: Ana Souza" autoFocus /></label><div className="form-actions"><button className="button ghost" onClick={closeForm}>Cancelar</button>{editing && <button className="button danger" onClick={() => cancelReservation(editing)}><Trash2 size={16} /> Cancelar reserva</button>}<button className="button primary" onClick={saveReservation} disabled={!customerName.trim()}>{editing ? <Pencil size={16} /> : <Check size={16} />} {editing ? "Salvar alteração" : "Confirmar horário"}</button></div></div></section>}
 
-        <section className="admin-panel">
-          <div>
-            <p className="eyebrow">CONFIGURAÇÃO</p>
+        <section className="admin-panel"><div><p className="eyebrow">CONFIGURAÇÃO</p><h2>Gerenciar quadras</h2><p>O padrão inicial é de 5 quadras. Você pode adicionar mais ou excluir uma quadra.</p></div><div className="admin-form"><input value={newCourt} onChange={event => setNewCourt(event.target.value)} placeholder="Nome da nova quadra" /><button className="button secondary" onClick={addCourt}><Plus size={16} /> Adicionar</button></div><div className="court-management-list">{courts.map(court => <div className="court-management-item" key={court.id}><span>{court.name}</span><button className="button danger" onClick={() => deleteCourt(court)}><Trash2 size={16} /> Excluir</button></div>)}</div></section>
 
-            <h2>Gerenciar quadras</h2>
-
-            <p>
-              O padrão inicial é de 5 quadras. Você pode adicionar mais ou excluir uma
-              quadra.
-            </p>
-          </div>
-
-          <div className="admin-form">
-            <input
-              value={newCourt}
-              onChange={event => setNewCourt(event.target.value)}
-              placeholder="Nome da nova quadra"
-            />
-
-            <button
-              className="button secondary"
-              onClick={addCourt}
-            >
-              <Plus size={16} />
-              Adicionar
-            </button>
-          </div>
-
-          <div className="court-management-list">
-            {courts.map(court => (
-              <div
-                className="court-management-item"
-                key={court.id}
-              >
-                <span>{court.name}</span>
-
-                <button
-                  className="button danger"
-                  onClick={() => deleteCourt(court)}
-                >
-                  <Trash2 size={16} />
-                  Excluir
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
-        
-        <footer className="study-note"></footer>
+        <footer className="study-note"><CircleHelp size={19} /><div><strong>Para entender o projeto</strong><p>Abra o arquivo <code>GUIA.md</code> no repositório. Ele explica a API REST, o banco e o padrão usado no projeto.</p></div><ChevronRight size={18} /></footer>
       </main>
     </div>
   );

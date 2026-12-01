@@ -1,3 +1,5 @@
+/*Controller–Repository ao invés de Controller–Rservice-epository*/
+
 const express = require("express");
 const knex = require("knex");
 const httpErrors = require("http-errors");
@@ -87,6 +89,7 @@ api.delete( '/court/:idCourt' , (req, res, next)=>{
     const idCourt = req.params.idCourt
     conn("courts")
         .where( "id" , idCourt )
+        .where("active", 1) //aqui vou somente excluir as que estao ativas
         .update({ active: 0 })
         .then( (dados) => {
             if( !dados ){
