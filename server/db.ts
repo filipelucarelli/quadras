@@ -8,7 +8,7 @@ const connection: Knex.MySql2ConnectionConfig | string = process.env.DATABASE_UR
   port: Number(process.env.DB_PORT ?? "3306"),
 };
 
-/** Conexão principal, equivalente ao const conn = knex(...) da aula. */
+/** Conexão principal */
 export const conn = knex({ client: "mysql2", connection });
 
 export async function ensureDefaultCourts() {
