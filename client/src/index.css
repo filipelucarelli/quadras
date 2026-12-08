@@ -43,3 +43,83 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 }
 
 @media (max-width: 760px) { .topbar { height: auto; padding: 18px 20px; align-items: flex-start; }.header-actions { flex-direction: column; align-items: flex-end; gap: 8px; }.security-pill { display: none; }.content-wrap { padding: 45px 18px 30px; }.intro-row, .reservation-panel, .admin-panel { display: block; }.intro-row h1 { font-size: 48px; }.date-card { margin-top: 28px; }.stats-row { gap: 18px; justify-content: space-between; margin: 40px 0 38px; }.stats-row strong { font-size: 18px; }.stats-row span { font-size: 8px; }.section-heading { align-items: flex-start; flex-direction: column; gap: 14px; }.legend { margin-bottom: 2px; }.reservation-panel, .admin-panel { padding: 21px; }.reservation-form, .admin-form { margin-top: 22px; }.form-actions, .admin-form { flex-wrap: wrap; }.button { flex: 1; }.study-note { margin-top: 40px; } }
+
+.reservation-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(23, 50, 77, 0.58);
+}
+
+.reservation-modal {
+  position: relative;
+  width: min(100%, 560px);
+  padding: 30px;
+  border: 1px solid #e1ddd4;
+  border-radius: 18px;
+  background: #fffdf9;
+  color: #17324d;
+  box-shadow: 0 24px 80px rgba(23, 50, 77, 0.28);
+}
+
+.reservation-modal h2 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -.04em;
+}
+
+.reservation-modal .panel-meta {
+  margin: 8px 0 24px;
+  color: #71869a;
+}
+
+.reservation-modal .reservation-form label {
+  color: #607786;
+}
+
+.reservation-modal .reservation-form input {
+  color: #17324d;
+  background: #f7f5ef;
+  border-color: #e1ddd4;
+}
+
+.reservation-modal .form-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.reservation-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  color: #607786;
+  background: #f1eee7;
+}
+
+.reservation-modal-close:hover {
+  color: #17324d;
+  background: #e5e1d8;
+}
+
+@media (max-width: 560px) {
+  .reservation-modal {
+    padding: 26px 20px 20px;
+  }
+
+  .reservation-modal .form-actions {
+    flex-wrap: wrap;
+  }
+
+  .reservation-modal .button {
+    flex: 1 1 100%;
+  }
+}

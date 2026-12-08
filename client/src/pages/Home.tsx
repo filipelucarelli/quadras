@@ -237,8 +237,6 @@ export default function Home() {
           </div>
         </div>
         <div className="header-actions">
-          <span className="security-pill">Acesso local</span>
-          <span className="user-chip">Sem login</span>
         </div>
       </header>
 
@@ -373,21 +371,37 @@ export default function Home() {
         </section>
 
         {activeSelection && (
-          <section className="reservation-panel">
-            <div>
+          <div
+            className="reservation-modal-backdrop"
+            role="presentation"
+            onMouseDown={(event) => {
+              if (event.currentTarget === event.target) closeForm();
+            }}
+          >
+            <section
+              className="reservation-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="reservation-modal-title"
+            >
+              <button
+                className="reservation-modal-close"
+                onClick={closeForm}
+                aria-label="Fechar janela de reserva"
+              >
+                <X size={18} />
+              </button>
+
               <p className="eyebrow">
                 {editing ? "EDITAR RESERVA" : "NOVA RESERVA"}
               </p>
-              <h2>
+              <h2 id="reservation-modal-title">
                 {editing
                   ? "Ajuste os dados do agendamento"
-                  : "Segure este horário"}
+                  : "Reserve este horário"}
               </h2>
               <p className="panel-meta">
-                {
-                  courts.find((court) => court.id === activeSelection.courtId)
-                    ?.name
-                }{" "}
+                {courts.find((court) => court.id === activeSelection.courtId)?.name}{" "}
                 · {activeSelection.startTime} —{" "}
                 {String(Number(activeSelection.startTime.slice(0, 2)) + 1).padStart(
                   2,
@@ -395,42 +409,42 @@ export default function Home() {
                 )}
                 :00 · {formatDate(date)}
               </p>
-            </div>
 
-            <div className="reservation-form">
-              <label>
-                Nome de quem vai jogar
-                <input
-                  value={customerName}
-                  onChange={(event) => setCustomerName(event.target.value)}
-                  placeholder="Ex.: Ana Souza"
-                  autoFocus
-                />
-              </label>
+              <div className="reservation-form">
+                <label>
+                  Nome de quem vai jogar
+                  <input
+                    value={customerName}
+                    onChange={(event) => setCustomerName(event.target.value)}
+                    placeholder="Ex.: Ana Souza"
+                    autoFocus
+                  />
+                </label>
 
-              <div className="form-actions">
-                <button className="button ghost" onClick={closeForm}>
-                  Cancelar
-                </button>
-                {editing && (
-                  <button
-                    className="button danger"
-                    onClick={() => cancelReservation(editing)}
-                  >
-                    <Trash2 size={16} /> Cancelar reserva
+                <div className="form-actions">
+                  <button className="button ghost" onClick={closeForm}>
+                    Cancelar
                   </button>
-                )}
-                <button
-                  className="button primary"
-                  onClick={saveReservation}
-                  disabled={!customerName.trim()}
-                >
-                  {editing ? <Pencil size={16} /> : <Check size={16} />}{" "}
-                  {editing ? "Salvar alteração" : "Confirmar horário"}
-                </button>
+                  {editing && (
+                    <button
+                      className="button danger"
+                      onClick={() => cancelReservation(editing)}
+                    >
+                      <Trash2 size={16} /> Cancelar reserva
+                    </button>
+                  )}
+                  <button
+                    className="button primary"
+                    onClick={saveReservation}
+                    disabled={!customerName.trim()}
+                  >
+                    {editing ? <Pencil size={16} /> : <Check size={16} />} {" "}
+                    {editing ? "Salvar alteração" : "Confirmar horário"}
+                  </button>
+                </div>
               </div>
-            </div>
-          </section>
+            </section>
+          </div>
         )}
 
         <section className="admin-panel">
