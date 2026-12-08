@@ -1,4 +1,8 @@
-//Arquitetura cliente-servidor
+/*
+Professor, essa pasta (api) não faz parte funcional do projeto, apenas mantive-a para
+testar as rotas exatamente como aprendemos em aula, essa usei a base da última aula 
+como exemplo para depois de tudo funcionando fazer a server/rest.ts
+*/
 
 const express = require("express"); //criar o servidor HTTP e as rotas da API.
 const knex = require("knex"); // facilita o acesso ao banco de dados.
