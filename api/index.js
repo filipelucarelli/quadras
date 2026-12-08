@@ -3,10 +3,12 @@ Professor, essa pasta (api) não faz parte funcional do projeto, apenas mantive-
 testar as rotas exatamente como aprendemos em aula, essa usei a base da última aula 
 como exemplo para depois de tudo funcionando fazer a server/rest.ts
 */
+//npm run api - somente a api feita como base 8001
+//no projeto tenho a api funcional na pasta server/rest.ts já aplicada ao projeto
 
 const express = require("express"); //criar o servidor HTTP e as rotas da API.
 const knex = require("knex"); // facilita o acesso ao banco de dados.
-const httpErrors = require("http-errors"); //criar erros HTTP com
+const httpErrors = require("http-errors"); //criar erros HTTP
 const cors = require("cors"); //permite que uma aplicação aceite requisições vindas de outro endereço ou porta
 
 const PORT = process.env.API_PORT || 8001;
