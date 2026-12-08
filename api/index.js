@@ -1,9 +1,9 @@
 //Arquitetura cliente-servidor
 
-const express = require("express");
-const knex = require("knex");
-const httpErrors = require("http-errors");
-const cors = require("cors");
+const express = require("express"); //criar o servidor HTTP e as rotas da API.
+const knex = require("knex"); // facilita o acesso ao banco de dados.
+const httpErrors = require("http-errors"); //criar erros HTTP com
+const cors = require("cors"); //permite que uma aplicação aceite requisições vindas de outro endereço ou porta
 
 const PORT = process.env.API_PORT || 8001;
 const HOSTNAME = process.env.API_HOST || "localhost";
@@ -101,7 +101,7 @@ api.delete( '/court/:idCourt' , (req, res, next)=>{
         .catch( next )
 } )
 
-
+//Todas as reservas
 api.get( '/reservation' , (req, res, next)=>{
     const date = String( req.query.date || "" )
     if( !isDate( date ) ){

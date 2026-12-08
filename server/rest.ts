@@ -1,4 +1,6 @@
-/*Controller–Repository ao invés de Controller–Service-Repository*/
+/*Cliente - servidor*/
+//npm run dev - aplicação 3000
+//npm run api:aula - somente a api feita como base 8001
 
 import express, {
   Router,
